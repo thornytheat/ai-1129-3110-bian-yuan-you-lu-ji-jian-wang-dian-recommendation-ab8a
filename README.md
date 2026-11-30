@@ -20,6 +20,16 @@ docker compose exec -T app python -m parcelpath.cli search exception
 docker compose exec -T app python -m parcelpath.cli evaluate --cutoff 5
 ```
 
+多乡离线包（规划预检、原子发布、断网按乡查邮路、坏包同步保留上一版）：
+
+```sh
+docker compose exec -T app python -m parcelpath.cli offline-plan 离线请求.json
+docker compose exec -T app python -m parcelpath.cli offline-publish 离线请求.json --store workbench/offline_store
+docker compose exec -T app python -m parcelpath.cli offline-list --store workbench/offline_store
+docker compose exec -T app python -m parcelpath.cli offline-query 北岗乡 --store workbench/offline_store
+docker compose exec -T app python -m parcelpath.cli offline-sync 外部包.json --store workbench/offline_store
+```
+
 ## 输入和复核
 
 - 使用 `GET /api/v1/cases` 获取完整查询样例。将 `request` 对象发送到搜索接口，可修改业务条件进行复盘。
@@ -35,3 +45,4 @@ docker compose exec -T app python -m parcelpath.cli evaluate --cutoff 5
 | `acceptance_window` | `/api/v1/acceptance_window` |
 | `dispatch_value` | `/api/v1/dispatch_value` |
 | `waybill_review` | `/api/v1/waybill_review` |
+| `offline_dispatch` | `/api/v1/offline/packages/plan` · `/api/v1/offline/packages` · `/api/v1/offline/sync` · `/api/v1/offline/townships/{乡}` |

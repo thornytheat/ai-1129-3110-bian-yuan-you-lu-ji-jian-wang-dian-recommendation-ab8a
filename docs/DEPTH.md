@@ -12,6 +12,7 @@
 | M4 | acceptance_window | 业务硬约束与裁决理由 | `src/parcelpath/acceptance_window/rules.py` | `tests/test_acceptance_window.py` |
 | M5 | dispatch_value | 业务价值重排和结果摘要 | `src/parcelpath/dispatch_value/scoring.py` | `tests/test_dispatch_value.py` |
 | M6 | waybill_review | 批内守恒、基线对比与结果复核 | `src/parcelpath/waybill_review/metrics.py` | `tests/test_waybill_review.py` |
+| M7 | offline_dispatch | 多乡离线包：容量约束组合优化、整包原子换版、断网按乡查邮路 | `src/parcelpath/offline_dispatch/planning.py` | `tests/test_offline_planning.py`、`tests/test_offline_package.py` |
 
 ## 风险与验证
 
@@ -24,3 +25,6 @@
 | TRAP-50 | 把关键词与业务原始得分直接相加 | `src/parcelpath/route_neighbors/matching.py` | `tests/test_route_neighbors.py::test_rank_fusion_is_scale_invariant` |
 | TRAP-43 | 无正例单据评估除零 | `src/parcelpath/waybill_review/metrics.py` | `tests/test_waybill_review.py::test_empty_truth_kept_as_separate_slice` |
 | TRAP-53 | 回放顺序改变单据得分 | `src/parcelpath/waybill_review/metrics.py` | `tests/test_waybill_review.py::test_batch_does_not_change_short_request` |
+| TRAP-61 | 各乡自选最快路装不进容量，或共用路段被重复计格 | `src/parcelpath/offline_dispatch/planning.py` | `tests/test_offline_planning.py::test_optimizer_matches_brute_force_including_detour_to_share` |
+| TRAP-62 | 无向图 k 短路绕环发散、错过截单的路径混入 | `src/parcelpath/offline_dispatch/planning.py` | `tests/test_offline_planning.py::test_k_shortest_paths_are_simple_and_ordered`、`test_every_covered_township_meets_cutoff` |
+| TRAP-63 | 同步坏包覆盖在用版本、网点与路段混版 | `src/parcelpath/offline_dispatch/store.py`、`package.py` | `tests/test_offline_package.py::test_publish_is_atomic_and_sync_failure_keeps_previous`、`test_tampered_payload_fails_checksum` |
